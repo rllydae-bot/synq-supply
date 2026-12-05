@@ -1,63 +1,1197 @@
 
-/* SYNQ SUPPLY — ANIMATED LUXURY BACKGROUND */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>SYNQ SUPPLY | Premium Technology</title>
+<meta name="description" content="SYNQ SUPPLY — Premium technology and worldwide order enquiries.">
 
-body {
-  background: #050505;
-  isolation: isolate;
+<style>
+:root {
+  --black:#050505;
+  --white:#f5f5f5;
+  --silver:#c8c8c8;
+  --grey:#888;
+  --line:rgba(255,255,255,.13);
 }
 
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+  isolation:isolate;
+}
+
+a {color:inherit;text-decoration:none}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+
+/* ANIMATED GLOBAL BACKGROUND */
+
 body::before {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: -1;
-  pointer-events: none;
+  content:"";
+  position:fixed;
+  inset:-50%;
+  z-index:-2;
+  pointer-events:none;
   background:
-    radial-gradient(ellipse at 20% 30%, rgba(190,190,190,.16), transparent 35%),
-    radial-gradient(ellipse at 80% 20%, rgba(255,255,255,.10), transparent 30%),
-    radial-gradient(ellipse at 60% 75%, rgba(120,120,120,.18), transparent 35%),
-    radial-gradient(ellipse at 15% 85%, rgba(255,255,255,.07), transparent 30%);
-  filter: blur(55px);
-  animation: synqGlow 18s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 20% 30%,rgba(210,210,210,.19),transparent 35%),
+    radial-gradient(ellipse at 80% 20%,rgba(255,255,255,.13),transparent 30%),
+    radial-gradient(ellipse at 60% 75%,rgba(130,130,130,.2),transparent 35%),
+    radial-gradient(ellipse at 15% 85%,rgba(255,255,255,.09),transparent 30%);
+  filter:blur(65px);
+  animation:synqGlow 18s ease-in-out infinite alternate;
 }
 
 body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .18;
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.15;
   background-image:
-    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-  background-size: 65px 65px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:65px 65px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
 }
 
 @keyframes synqGlow {
-  0% {
-    transform: translate(-4%, -2%) scale(1);
-  }
-  50% {
-    transform: translate(3%, 3%) scale(1.08);
-  }
-  100% {
-    transform: translate(-2%, 5%) scale(1.03);
-  }
+  0% {transform:translate(-4%,-2%) scale(1)}
+  50% {transform:translate(3%,3%) scale(1.08)}
+  100% {transform:translate(-2%,5%) scale(1.03)}
 }
 
-/* Subtle silver illumination */
+@keyframes lightSweep {
+  0% {transform:translateX(-120%)}
+  100% {transform:translateX(120%)}
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-15px)}
+}
+
+@keyframes fadeUp {
+  from {opacity:0;transform:translateY(35px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.announcement {
+  overflow:hidden;
+  white-space:nowrap;
+  background:#e9e9e9;
+  color:#111;
+  padding:12px 0;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.ticker {
+  display:inline-block;
+  min-width:200%;
+  animation:ticker 25s linear infinite;
+}
+
+.ticker span {margin-right:65px}
+
+@keyframes ticker {
+  from {transform:translateX(0)}
+  to {transform:translateX(-50%)}
+}
+
+/* NAVIGATION */
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(5,5,5,.82);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  max-width:1300px;
+  margin:auto;
+  padding:22px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:5px;
+}
+
+.logo span {color:#999}
+
+.nav-links {
+  display:flex;
+  gap:28px;
+}
+
+.nav-links a {
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.nav-links a:hover {color:white}
+
+.cart-button {
+  background:#eee;
+  color:#111;
+  border:0;
+  padding:12px 18px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.menu-button {
+  display:none;
+  color:white;
+  background:none;
+  border:0;
+  font-size:24px;
+}
+
+/* HERO */
+
 .hero {
+  min-height:740px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
   background:
-    radial-gradient(ellipse at 75% 45%, rgba(180,180,180,.22), transparent 35%),
-    linear-gradient(120deg, #050505, #171717, #080808);
+    radial-gradient(ellipse at 78% 45%,rgba(210,210,210,.24),transparent 34%),
+    linear-gradient(120deg,#050505,#171717,#070707);
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  width:520px;
+  height:520px;
+  right:8%;
+  top:10%;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  box-shadow:
+    0 0 80px rgba(255,255,255,.08),
+    inset 0 0 80px rgba(255,255,255,.04);
+  animation:float 8s ease-in-out infinite;
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  width:400px;
+  height:700px;
+  top:-20%;
+  left:40%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),transparent);
+  transform:rotate(25deg);
+  animation:lightSweep 10s ease-in-out infinite;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:1300px;
+  width:100%;
+  margin:auto;
+  padding:100px 5%;
+  animation:fadeUp 1.2s ease both;
+}
+
+.eyebrow {
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:4px;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-size:clamp(55px,9vw,115px);
+  line-height:.92;
+  letter-spacing:-6px;
+  font-weight:800;
+}
+
+.hero h1 span {
+  color:transparent;
+  -webkit-text-stroke:1px #aaa;
+}
+
+.hero p {
+  color:#aaa;
+  max-width:430px;
+  line-height:1.9;
+  font-size:13px;
+  margin:30px 0 38px;
+}
+
+.primary-button {
+  display:inline-block;
+  padding:17px 30px;
+  background:#eee;
+  color:#111;
+  font-size:10px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.primary-button:hover {
+  background:transparent;
+  color:white;
+  border:1px solid white;
+}
+
+.hero-caption {
+  position:absolute;
+  right:7%;
+  bottom:65px;
+  color:#888;
+  font-size:10px;
+  letter-spacing:4px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+  max-width:1300px;
+  margin:auto;
+  padding:110px 5%;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:42px;
+}
+
+.section-heading h2 {
+  font-size:clamp(32px,5vw,55px);
+  letter-spacing:-2px;
+}
+
+.section-heading p {
+  color:#888;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* PRODUCTS */
+
+.filters {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.filter {
+  border:1px solid #444;
+  background:transparent;
+  color:#aaa;
+  padding:11px 18px;
+  font-size:10px;
+  letter-spacing:1px;
+  transition:.3s;
+}
+
+.filter.active,.filter:hover {
+  background:#eee;
+  color:#111;
+  border-color:#eee;
+}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
 }
 
 .product-card {
-  box-shadow: 0 0 25px rgba(255,255,255,.025);
+  background:rgba(17,17,17,.75);
+  border:1px solid rgba(255,255,255,.12);
+  overflow:hidden;
+  transition:transform .4s,border-color .4s,box-shadow .4s;
+  position:relative;
 }
 
 .product-card:hover {
-  box-shadow: 0 0 35px rgba(220,220,220,.12);
+  transform:translateY(-8px);
+  border-color:#999;
+  box-shadow:0 0 35px rgba(220,220,220,.12);
 }
+
+.product-image {
+  height:260px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#292929,#101010);
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .8s;
+}
+
+.product-card:hover img {transform:scale(1.09)}
+
+.product-info {padding:23px}
+
+.product-category {
+  color:#888;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-bottom:12px;
+}
+
+.product-info h3 {
+  font-size:17px;
+  margin-bottom:10px;
+}
+
+.product-info p {
+  color:#888;
+  font-size:11px;
+  line-height:1.8;
+  min-height:40px;
+}
+
+.product-price {
+  color:#ddd;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:18px 0;
+}
+
+.add-button {
+  width:100%;
+  padding:14px;
+  color:white;
+  background:transparent;
+  border:1px solid #555;
+  font-size:10px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.add-button:hover {
+  background:white;
+  color:#111;
+}
+
+/* MOVING LIGHT STRIP */
+
+.light-strip {
+  overflow:hidden;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:35px 0;
+  background:linear-gradient(90deg,#080808,#252525,#080808);
+}
+
+.light-strip-inner {
+  display:flex;
+  width:max-content;
+  animation:stripMove 30s linear infinite;
+}
+
+.light-strip span {
+  color:#ccc;
+  font-size:20px;
+  letter-spacing:5px;
+  padding:0 45px;
+}
+
+@keyframes stripMove {
+  to {transform:translateX(-50%)}
+}
+
+/* WORLDWIDE */
+
+.worldwide {
+  background:
+    radial-gradient(ellipse at 75% 50%,rgba(210,210,210,.15),transparent 40%),
+    linear-gradient(110deg,#101010,#242424,#090909);
+  border-bottom:1px solid var(--line);
+  border-top:1px solid var(--line);
+}
+
+.worldwide-inner {
+  max-width:1300px;
+  margin:auto;
+  padding:100px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+
+.worldwide h2 {
+  font-size:clamp(35px,6vw,65px);
+  letter-spacing:-3px;
+}
+
+.worldwide p {
+  color:#aaa;
+  max-width:520px;
+  font-size:13px;
+  line-height:1.9;
+  margin-top:20px;
+}
+
+.worldwide-mark {
+  font-size:clamp(45px,8vw,95px);
+  color:transparent;
+  -webkit-text-stroke:1px #aaa;
+  font-weight:800;
+  animation:float 7s ease-in-out infinite;
+}
+
+/* FEATURES */
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.feature {
+  padding:35px 28px;
+  min-height:190px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  transition:.4s;
+}
+
+.feature:hover {
+  background:rgba(255,255,255,.1);
+  transform:translateY(-5px);
+}
+
+.feature-number {
+  color:#888;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.feature h3 {
+  font-size:18px;
+  margin:24px 0 12px;
+}
+
+.feature p {
+  color:#999;
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* WHOLESALE */
+
+.enquiry {
+  background:
+    radial-gradient(ellipse at 15% 40%,rgba(180,180,180,.17),transparent 40%),
+    #eaeaea;
+  color:#111;
+}
+
+.enquiry-inner {
+  max-width:1300px;
+  margin:auto;
+  padding:100px 5%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+}
+
+.enquiry h2 {
+  font-size:clamp(40px,6vw,65px);
+  letter-spacing:-3px;
+  margin-bottom:22px;
+}
+
+.enquiry p {
+  color:#555;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.enquiry-form {
+  display:grid;
+  gap:13px;
+}
+
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  width:100%;
+  padding:16px;
+  border:1px solid #ccc;
+  background:white;
+  color:#111;
+  outline:none;
+}
+
+.enquiry-form textarea {
+  min-height:130px;
+  resize:vertical;
+}
+
+.enquiry-form button {
+  padding:18px;
+  background:#111;
+  color:white;
+  border:0;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.enquiry-form button:hover {background:#444}
+
+/* CONTACT */
+
+.contact {
+  max-width:1300px;
+  margin:auto;
+  padding:100px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+
+.contact h2 {
+  font-size:clamp(30px,5vw,48px);
+}
+
+.contact p {
+  color:#888;
+  font-size:12px;
+  margin-top:14px;
+}
+
+.contact a {
+  color:#ddd;
+  border-bottom:1px solid #777;
+  padding-bottom:8px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid var(--line);
+  padding:40px 5%;
+  color:#888;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.footer-inner {
+  max-width:1300px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-logo {
+  color:white;
+  font-weight:bold;
+  letter-spacing:4px;
+}
+
+.footer-note {
+  max-width:1300px;
+  margin:25px auto 0;
+  line-height:1.8;
+  letter-spacing:0;
+}
+
+/* SHOPPING BAG */
+
+.cart-panel {
+  position:fixed;
+  right:-440px;
+  top:0;
+  z-index:60;
+  width:min(420px,100%);
+  height:100vh;
+  overflow:auto;
+  padding:28px;
+  background:#101010;
+  border-left:1px solid #555;
+  transition:right .4s;
+}
+
+.cart-panel.open {right:0}
+
+.cart-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.cart-top h2 {
+  font-size:20px;
+  letter-spacing:3px;
+}
+
+.close-cart {
+  background:none;
+  color:white;
+  border:0;
+  font-size:28px;
+}
+
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:18px 0;
+  border-bottom:1px solid #333;
+}
+
+.cart-item small {
+  display:block;
+  color:#888;
+  margin-top:8px;
+}
+
+.remove-item {
+  background:none;
+  color:#aaa;
+  border:0;
+  font-size:10px;
+}
+
+.cart-empty {
+  color:#888;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.cart-checkout {
+  width:100%;
+  padding:17px;
+  margin-top:25px;
+  background:#eee;
+  color:#111;
+  border:0;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.overlay {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(0,0,0,.7);
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+}
+
+.overlay.show {
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .products {grid-template-columns:repeat(2,1fr)}
+  .feature-grid {grid-template-columns:1fr}
+  .enquiry-inner {grid-template-columns:1fr}
+}
+
+@media(max-width:600px) {
+  .nav {padding:18px 5%}
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    right:0;
+    padding:25px;
+    background:#101010;
+    border-bottom:1px solid #333;
+    flex-direction:column;
+  }
+  .nav-links.show {display:flex}
+  .menu-button {display:block}
+  .hero {min-height:630px}
+  .hero h1 {letter-spacing:-3px}
+  .hero::before {
+    width:300px;
+    height:300px;
+    right:-100px;
+  }
+  .hero-caption {display:none}
+  .section {padding:75px 5%}
+  .section-heading {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .products {gap:10px}
+  .product-image {height:165px}
+  .product-info {padding:14px}
+  .product-info h3 {font-size:14px}
+  .product-info p {font-size:10px}
+  .worldwide-inner {
+    padding:75px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .contact {
+    padding:75px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    scroll-behavior:auto !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+  <div class="ticker">
+    <span>SYNQ SUPPLY</span>
+    <span>PREMIUM TECHNOLOGY</span>
+    <span>WORLDWIDE ENQUIRIES</span>
+    <span>MODERN LUXURY</span>
+    <span>SYNQ SUPPLY</span>
+    <span>PREMIUM TECHNOLOGY</span>
+    <span>WORLDWIDE ENQUIRIES</span>
+    <span>MODERN LUXURY</span>
+  </div>
+</div>
+
+<header>
+  <nav class="nav">
+    <a href="#home" class="logo">SYNQ<span> SUPPLY</span></a>
+
+    <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#collection">COLLECTION</a>
+      <a href="#shipping">SHIPPING</a>
+      <a href="#wholesale">WHOLESALE</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+
+    <button class="cart-button" id="openCart">
+      BAG (<span id="cartCount">0</span>)
+    </button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">SYNQ SUPPLY / TECHNOLOGY REDEFINED</div>
+    <h1>THE NEXT<br><span>LEVEL OF</span><br>TECHNOLOGY.</h1>
+    <p>
+      Discover premium technology through SYNQ SUPPLY.
+      Explore our featured collections and enquire about your next device.
+    </p>
+    <a href="#collection" class="primary-button">EXPLORE COLLECTION</a>
+  </div>
+  <div class="hero-caption">MODERN TECHNOLOGY. ELEVATED.</div>
+</section>
+
+<section class="section reveal" id="collection">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">THE SYNQ EDIT</div>
+      <h2>Explore the collection.</h2>
+    </div>
+    <p>Discover our featured technology categories.<br>Enquire for current availability and pricing.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">ALL PRODUCTS</button>
+    <button class="filter" data-filter="iphone">IPHONE</button>
+    <button class="filter" data-filter="macbook">MACBOOK</button>
+    <button class="filter" data-filter="ipad">IPAD</button>
+    <button class="filter" data-filter="airpods">AIRPODS</button>
+  </div>
+
+  <div class="products">
+
+    <article class="product-card" data-category="iphone">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=85" alt="Smartphone product display">
+      </div>
+      <div class="product-info">
+        <div class="product-category">SMARTPHONES</div>
+        <h3>iPhone Collection</h3>
+        <p>Explore available iPhone models and configurations.</p>
+        <div class="product-price">ENQUIRE FOR PRICE</div>
+        <button class="add-button" data-product="iPhone Collection">ADD TO BAG</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="macbook">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=85" alt="Laptop product display">
+      </div>
+      <div class="product-info">
+        <div class="product-category">LAPTOPS</div>
+        <h3>MacBook Collection</h3>
+        <p>Explore available MacBook models and configurations.</p>
+        <div class="product-price">ENQUIRE FOR PRICE</div>
+        <button class="add-button" data-product="MacBook Collection">ADD TO BAG</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="ipad">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=85" alt="Tablet product display">
+      </div>
+      <div class="product-info">
+        <div class="product-category">TABLETS</div>
+        <h3>iPad Collection</h3>
+        <p>Explore available iPad models and configurations.</p>
+        <div class="product-price">ENQUIRE FOR PRICE</div>
+        <button class="add-button" data-product="iPad Collection">ADD TO BAG</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="airpods">
+      <div class="product-image">
+        <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=800&q=85" alt="Wireless earbuds product display">
+      </div>
+      <div class="product-info">
+        <div class="product-category">AUDIO</div>
+        <h3>AirPods Collection</h3>
+        <p>Explore available AirPods models and configurations.</p>
+        <div class="product-price">ENQUIRE FOR PRICE</div>
+        <button class="add-button" data-product="AirPods Collection">ADD TO BAG</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="light-strip">
+  <div class="light-strip-inner">
+    <span>SYNQ SUPPLY ✦</span>
+    <span>PREMIUM TECHNOLOGY ✦</span>
+    <span>MODERN LUXURY ✦</span>
+    <span>WORLDWIDE ENQUIRIES ✦</span>
+    <span>SYNQ SUPPLY ✦</span>
+    <span>PREMIUM TECHNOLOGY ✦</span>
+    <span>MODERN LUXURY ✦</span>
+    <span>WORLDWIDE ENQUIRIES ✦</span>
+  </div>
+</div>
+
+<section class="worldwide" id="shipping">
+  <div class="worldwide-inner">
+    <div>
+      <div class="eyebrow">CONNECTED WITHOUT BORDERS</div>
+      <h2>Worldwide enquiries.<br>One destination.</h2>
+      <p>
+        SYNQ SUPPLY welcomes international order enquiries.
+        Shipping availability, delivery estimates, shipping costs and
+        applicable customs or import charges are confirmed before
+        an order is accepted. Availability depends on the destination
+        and supplier arrangements.
+      </p>
+    </div>
+    <div class="worldwide-mark">WORLD<br>WIDE.</div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">THE SYNQ STANDARD</div>
+      <h2>A better way to enquire.</h2>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="feature-number">01 / COLLECTION</div>
+      <h3>Explore technology</h3>
+      <p>Browse our featured product categories and select what interests you.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-number">02 / ENQUIRY</div>
+      <h3>Request availability</h3>
+      <p>Send us your product selection and destination for an order enquiry.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-number">03 / CONFIRMATION</div>
+      <h3>Review your order</h3>
+      <p>Receive confirmation of product availability, total cost and shipping details before proceeding.</p>
+    </div>
+  </div>
+</section>
+
+<section class="enquiry" id="wholesale">
+  <div class="enquiry-inner">
+    <div>
+      <div class="eyebrow">BUSINESS / BULK ORDERS</div>
+      <h2>Let's do business.</h2>
+      <p>
+        Interested in bulk orders, wholesale enquiries or a business
+        relationship? Send us your details and what you're looking for.
+        Our team can review your enquiry and respond by email.
+      </p>
+    </div>
+
+    <form class="enquiry-form" id="wholesaleForm">
+      <input name="name" placeholder="Your name" required>
+      <input name="email" type="email" placeholder="Email address" required>
+      <input name="business" placeholder="Business name (optional)">
+      <select name="type" required>
+        <option value="">Select enquiry type</option>
+        <option>Wholesale enquiry</option>
+        <option>Bulk order</option>
+        <option>Business partnership</option>
+        <option>Other</option>
+      </select>
+      <textarea name="message" placeholder="Tell us what you're looking for..." required></textarea>
+      <button type="submit">SEND BUSINESS ENQUIRY</button>
+    </form>
+  </div>
+</section>
+
+<section class="contact reveal" id="contact">
+  <div>
+    <div class="eyebrow">GET IN TOUCH</div>
+    <h2>Need assistance?</h2>
+    <p>For product, order and general enquiries, contact us by email.</p>
+  </div>
+  <a href="mailto:rllydae@gmail.com">rllydae@gmail.com</a>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">SYNQ SUPPLY</div>
+    <div>© 2026 SYNQ SUPPLY. ALL RIGHTS RESERVED.</div>
+    <div>INDEPENDENT RETAILER</div>
+  </div>
+  <p class="footer-note">
+    SYNQ SUPPLY is an independent retailer and is not affiliated with,
+    sponsored by, or endorsed by Apple Inc. Apple and its product names
+    are trademarks of Apple Inc. Product availability, pricing and
+    shipping are subject to confirmation.
+  </p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-top">
+    <h2>YOUR BAG</h2>
+    <button class="close-cart" id="closeCart" aria-label="Close bag">×</button>
+  </div>
+  <div id="cartItems">
+    <p class="cart-empty">Your bag is currently empty.</p>
+  </div>
+  <button class="cart-checkout" id="checkout">SEND ORDER ENQUIRY</button>
+  <p style="color:#777;font-size:10px;line-height:1.8;margin-top:15px">
+    This is an order enquiry, not a completed purchase. Product availability,
+    pricing and shipping must be confirmed before payment or order acceptance.
+  </p>
+</aside>
+
+<script>
+const EMAIL = "rllydae@gmail.com";
+let cart = [];
+
+const cartPanel = document.getElementById("cartPanel");
+const overlay = document.getElementById("overlay");
+const cartItems = document.getElementById("cartItems");
+const cartCount = document.getElementById("cartCount");
+
+function openCart() {
+  cartPanel.classList.add("open");
+  overlay.classList.add("show");
+}
+
+function closeCart() {
+  cartPanel.classList.remove("open");
+  overlay.classList.remove("show");
+}
+
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeCart);
+overlay.addEventListener("click",closeCart);
+
+document.getElementById("menuButton").addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks").classList.remove("show");
+  });
+});
+
+document.querySelectorAll(".add-button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const name=button.dataset.product;
+    const existing=cart.find(item=>item.name===name);
+
+    if(existing) existing.quantity++;
+    else cart.push({name,quantity:1});
+
+    renderCart();
+    openCart();
+  });
+});
+
+function renderCart() {
+  const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+  cartCount.textContent=count;
+
+  if(!cart.length) {
+    cartItems.innerHTML='<p class="cart-empty">Your bag is currently empty.</p>';
+    return;
+  }
+
+  cartItems.innerHTML=cart.map((item,index)=>`
+    <div class="cart-item">
+      <div>
+        <strong>${item.name}</strong>
+        <small>Quantity: ${item.quantity} · Price to be confirmed</small>
+      </div>
+      <button class="remove-item" data-index="${index}">REMOVE</button>
+    </div>
+  `).join("");
+
+  document.querySelectorAll(".remove-item").forEach(button=>{
+    button.addEventListener("click",()=>{
+      cart.splice(Number(button.dataset.index),1);
+      renderCart();
+    });
+  });
+}
+
+document.getElementById("checkout").addEventListener("click",()=>{
+  if(!cart.length) {
+    alert("Your bag is empty. Add a product first.");
+    return;
+  }
+
+  const lines=cart.map(item=>
+    `${item.name} — Quantity: ${item.quantity}`
+  ).join("\n");
+
+  const subject=encodeURIComponent("SYNQ SUPPLY — Order Enquiry");
+
+  const body=encodeURIComponent(
+    "Hello SYNQ SUPPLY,\n\n"+
+    "I would like to enquire about the following products:\n\n"+
+    lines+
+    "\n\nPlease confirm availability, pricing and shipping options.\n\n"+
+    "My name:\nMy country / destination:\nMy preferred contact details:\n\nThank you."
+  );
+
+  window.location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;
+});
+
+document.querySelectorAll(".filter").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(item=>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    const category=button.dataset.filter;
+
+    document.querySelectorAll(".product-card").forEach(card=>{
+      card.style.display=
+        category==="all"||card.dataset.category===category?"":"none";
+    });
+  });
+});
+
+document.getElementById("wholesaleForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const form=new FormData(event.target);
+
+  const subject=encodeURIComponent("SYNQ SUPPLY — Business Enquiry");
+
+  const body=encodeURIComponent(
+    `Name: ${form.get("name")}\n`+
+    `Email: ${form.get("email")}\n`+
+    `Business: ${form.get("business")}\n`+
+    `Enquiry type: ${form.get("type")}\n\n`+
+    `Message:\n${form.get("message")}`
+  );
+
+  window.location.href=`mailto:${EMAIL}?subject=${subject}&body=${body}`;
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
