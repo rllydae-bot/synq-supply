@@ -11,6 +11,19 @@ html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#1d1d1f;background:#fff}
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
+
+/* CONTINUOUS LIGHTNING */
+#lightning{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:8;
+ pointer-events:none;
+ mix-blend-mode:screen;
+ opacity:.95;
+}
+
 header{height:55px;position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 7%;border-bottom:1px solid #eee}
 .logo{font-size:18px;font-weight:800;letter-spacing:2px}
 .logo span{font-weight:400;color:#777}
@@ -73,6 +86,7 @@ h1{font-size:clamp(44px,7vw,76px);letter-spacing:-3px;line-height:1.04;font-weig
 .info p{color:#777;margin:14px auto;max-width:550px;line-height:1.7}
 footer{background:#f5f5f7;padding:35px 8%;color:#777;font-size:11px;line-height:1.8}
 footer strong{color:#222}
+
 @media(max-width:650px){
  header{padding:0 5%}
  nav{gap:12px;font-size:10px}
@@ -92,6 +106,8 @@ footer strong{color:#222}
 </style>
 </head>
 <body>
+
+<canvas id="lightning"></canvas>
 
 <div class="promo">Welcome to SYNQ SUPPLY. <a href="#shop" onclick="showCatalog()">Explore the collection →</a></div>
 
@@ -168,6 +184,128 @@ SYNQ SUPPLY is an independent retailer and is not affiliated with, sponsored by,
 </footer>
 
 <script>
+/* ENDLESS LIGHTNING ENGINE */
+(function(){
+ const canvas=document.getElementById("lightning");
+ const ctx=canvas.getContext("2d");
+ let bolts=[];
+ let flash=0;
+ let nextStrike=0;
+ let lastTime=0;
+
+ function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=window.innerWidth*dpr;
+  canvas.height=window.innerHeight*dpr;
+  canvas.style.width=window.innerWidth+"px";
+  canvas.style.height=window.innerHeight+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ window.addEventListener("resize",resize);
+ resize();
+
+ function makeBolt(x,y,endX,endY,depth=0){
+  const points=[{x,y}];
+  const distance=endY-y;
+  const segments=Math.max(8,Math.floor(distance/16));
+  let currentX=x;
+  let currentY=y;
+
+  for(let i=1;i<=segments;i++){
+   currentY=y+(distance/segments)*i;
+   currentX=x+(endX-x)*(i/segments)+(Math.random()-.5)*65;
+   points.push({x:currentX,y:currentY});
+  }
+
+  const bolt={points,life:1,width:depth===0?2.5:1.1};
+  bolts.push(bolt);
+
+  if(depth<3){
+   for(let i=2;i<points.length-2;i++){
+    if(Math.random()<.13){
+     const p=points[i];
+     const branchX=p.x+(Math.random()-.5)*150;
+     const branchY=p.y+40+Math.random()*120;
+     makeBolt(p.x,p.y,branchX,branchY,depth+1);
+    }
+   }
+  }
+ }
+
+ function strike(){
+  const width=window.innerWidth;
+  const height=window.innerHeight;
+  const x=width*(.08+Math.random()*.84);
+  const endX=x+(Math.random()-.5)*width*.55;
+  const endY=height*(.55+Math.random()*.4);
+
+  makeBolt(x,-10,endX,endY);
+  flash=Math.max(flash,.10+Math.random()*.12);
+
+  if(Math.random()<.45){
+   const x2=width*(.1+Math.random()*.8);
+   makeBolt(x2,-10,x2+(Math.random()-.5)*width*.35,height*.55);
+  }
+ }
+
+ function drawBolt(bolt){
+  const points=bolt.points;
+  ctx.save();
+  ctx.globalAlpha=bolt.life;
+  ctx.lineCap="round";
+  ctx.lineJoin="round";
+
+  ctx.shadowBlur=28;
+  ctx.shadowColor="#38aaff";
+  ctx.strokeStyle="#168cff";
+  ctx.lineWidth=bolt.width*5;
+  ctx.beginPath();
+  points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.stroke();
+
+  ctx.shadowBlur=14;
+  ctx.shadowColor="#ffffff";
+  ctx.strokeStyle="#a9dcff";
+  ctx.lineWidth=bolt.width*2;
+  ctx.stroke();
+
+  ctx.shadowBlur=5;
+  ctx.strokeStyle="#ffffff";
+  ctx.lineWidth=bolt.width*.65;
+  ctx.stroke();
+  ctx.restore();
+ }
+
+ function animate(time){
+  const delta=Math.min((time-lastTime)/1000,.05);
+  lastTime=time;
+
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+  if(time>nextStrike){
+   strike();
+   nextStrike=time+450+Math.random()*1100;
+  }
+
+  if(flash>0){
+   ctx.fillStyle="rgba(160,210,255,"+(flash*.16)+")";
+   ctx.fillRect(0,0,window.innerWidth,window.innerHeight);
+   flash=Math.max(0,flash-delta*1.3);
+  }
+
+  bolts.forEach(b=>{
+   drawBolt(b);
+   b.life-=delta*2.8;
+  });
+  bolts=bolts.filter(b=>b.life>0);
+
+  requestAnimationFrame(animate);
+ }
+
+ requestAnimationFrame(animate);
+})();
+
+/* STORE FUNCTIONS */
 const data=[
 ["iPhone 11 Pro",{"64GB":144.99,"128GB":154.99,"256GB":165.99}],
 ["iPhone 11 Pro Max",{"64GB":160.99,"128GB":180.99}],
@@ -195,6 +333,7 @@ const data=[
 ];
 let filter="all",bag=[];
 const fmt=n=>"$"+n.toFixed(2);
+
 function showCatalog(f="all"){
  if(f!=="all")filter=f;
  document.getElementById("shop").classList.add("open");
@@ -205,7 +344,7 @@ function render(){
  const filters=["all","11","12","13","14","15","16","17","Pro"];
  document.getElementById("filters").innerHTML=filters.map(f=>`<button class="filter ${f===filter?'active':''}" onclick="setFilter('${f}')">${f==="all"?"All models":f==="Pro"?"Pro models":"iPhone "+f}</button>`).join("");
  let items=data.filter(x=>filter==="all"||x[0].includes(filter==="Pro"?"Pro":"iPhone "+filter));
- document.getElementById("products").innerHTML=items.map((x)=>{
+ document.getElementById("products").innerHTML=items.map(x=>{
  let id=data.indexOf(x),sizes=Object.keys(x[1]);
  return `<article class="card">
  <div class="card-art"><div class="phone"></div></div>
@@ -226,7 +365,8 @@ function add(id){
  let s=document.getElementById("storage"+id).value;
  let c=document.getElementById("color"+id).value;
  bag.push({model:data[id][0],storage:s,color:c,price:data[id][1][s]});
- renderBag();document.getElementById("basket").classList.add("open");
+ renderBag();
+ document.getElementById("basket").classList.add("open");
 }
 function renderBag(){
  document.getElementById("count").textContent=bag.length;
@@ -242,7 +382,8 @@ function sendEnquiry(){
  let body=encodeURIComponent("Hello SYNQ SUPPLY,\n\nI'd like to enquire about:\n"+lines+"\n\nDisplayed total: "+fmt(total)+"\n\nPlease confirm availability and final order details.");
  location.href="mailto:rllydae@gmail.com?subject="+encodeURIComponent("SYNQ SUPPLY Order Enquiry")+"&body="+body;
 }
-render();renderBag();
+render();
+renderBag();
 </script>
 </body>
 </html>
