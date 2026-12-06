@@ -134,7 +134,7 @@ PRODUCTS = {
 }
 
 # Temporary checkout sessions.
-# These expire after one hour.
+# These are held in memory and expire after one hour.
 checkout_sessions = {}
 
 
@@ -152,27 +152,65 @@ def create_checkout():
         }), 500
 
     body = request.get_json(silent=True) or {}
+    items = body.get("items")
 
-    model = body.get("model")
-    storage = body.get("storage")
-    quantity = body.get("quantity", 1)
+    if not isinstance(items, list) or not items:
+        return jsonify({
+            "error": "Your shopping bag is empty."
+        }), 400
 
-    if not isinstance(model, str) or not isinstance(storage, str):
-        return jsonify({"error": "Invalid product selection."}), 400
+    if len(items) > 20:
+        return jsonify({
+            "error": "Too many items in one order."
+        }), 400
 
-    try:
-        quantity = int(quantity)
-    except (ValueError, TypeError):
-        return jsonify({"error": "Invalid quantity."}), 400
+    total = Decimal("0.00")
+    order_items = []
 
-    if quantity < 1 or quantity > 5:
-        return jsonify({"error": "Quantity must be between 1 and 5."}), 400
+    for item in items:
 
-    if model not in PRODUCTS or storage not in PRODUCTS[model]:
-        return jsonify({"error": "Product or storage not found."}), 400
+        if not isinstance(item, dict):
+            return jsonify({
+                "error": "Invalid product selection."
+            }), 400
 
-    unit_price = Decimal(PRODUCTS[model][storage])
-    total = (unit_price * quantity).quantize(Decimal("0.01"))
+        model = item.get("model")
+        storage = item.get("storage")
+        quantity = item.get("quantity", 1)
+
+        if not isinstance(model, str) or not isinstance(storage, str):
+            return jsonify({
+                "error": "Invalid product selection."
+            }), 400
+
+        if isinstance(quantity, bool) or not isinstance(quantity, int):
+            return jsonify({
+                "error": "Invalid quantity."
+            }), 400
+
+        if quantity < 1 or quantity > 5:
+            return jsonify({
+                "error": "Quantity must be between 1 and 5."
+            }), 400
+
+        if model not in PRODUCTS or storage not in PRODUCTS[model]:
+            return jsonify({
+                "error": "Product or storage not found."
+            }), 400
+
+        unit_price = Decimal(PRODUCTS[model][storage])
+        line_total = unit_price * quantity
+        total += line_total
+
+        order_items.append({
+            "model": model,
+            "storage": storage,
+            "quantity": quantity,
+            "unit_price": str(unit_price),
+            "line_total": str(line_total)
+        })
+
+    total = total.quantize(Decimal("0.01"))
 
     payload = {
         "paymentType": "purchase",
@@ -196,7 +234,10 @@ def create_checkout():
             timeout=30
         )
 
-        result = response.json()
+        try:
+            result = response.json()
+        except ValueError:
+            result = {}
 
         if not response.ok:
             app.logger.error(
@@ -219,6 +260,7 @@ def create_checkout():
             "secret_token": secret_token,
             "amount": total,
             "currency": "USD",
+            "items": order_items,
             "created": time.time()
         }
 
@@ -245,7 +287,10 @@ def validate_payment():
     helcim_hash = body.get("hash")
 
     if not isinstance(checkout_token, str):
-        return jsonify({"verified": False}), 400
+        return jsonify({
+            "verified": False,
+            "error": "Invalid checkout session."
+        }), 400
 
     session = checkout_sessions.get(checkout_token)
 
