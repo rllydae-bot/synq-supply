@@ -4,30 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SYNQ SUPPLY | Premium iPhones</title>
+<title>SYNQ SUPPLY | Premium Technology</title>
+<script src="https://secure.helcim.app/helcim-pay/services/start.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#03050a;color:#fff;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
-#lightning{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+#storm{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.75}
 header,.promo,main,footer,.basket{position:relative}
 header,.promo,main,footer{z-index:1}
-.promo{text-align:center;padding:10px;background:#080d18;border-bottom:1px solid #24344e;font-size:11px;letter-spacing:.5px;color:#dceaff}
+.promo{text-align:center;padding:10px;background:#080d18;border-bottom:1px solid #24344e;font-size:11px;letter-spacing:1px;color:#dceaff}
 .promo span,.eyebrow{color:#83bdff}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#05070bdc;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18;position:sticky;top:0}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#05070bea;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18;position:sticky;top:0;z-index:5}
 .logo{font-size:23px;font-weight:850;letter-spacing:3px}
 .logo span{font-weight:300;color:#aebbd0}
 nav{display:flex;gap:25px;font-size:13px;color:#d1d7e2}
 nav a:hover{color:#76baff}
 .header-actions{display:flex;align-items:center;gap:12px}
 .bag{border:1px solid #ffffff44;background:#ffffff0b;color:#fff;border-radius:30px;padding:9px 15px;font-size:12px}
-.hero{min-height:570px;padding:90px 7% 45px;display:flex;align-items:center;justify-content:space-between;gap:35px;background:linear-gradient(90deg,#03050af5,#03050a88)}
+.hero{min-height:590px;padding:85px 7% 45px;display:flex;align-items:center;justify-content:space-between;gap:35px;background:linear-gradient(90deg,#03050af5,#03050a88)}
 .hero-copy{max-width:570px;position:relative;z-index:2}
 .eyebrow{font-size:11px;letter-spacing:4px;margin-bottom:20px}
 .hero h1{font-size:clamp(48px,7vw,88px);line-height:.99;letter-spacing:-4px}
-.hero h1 span{color:#a9cfff}
+.hero h1 span{color:#a9cfff;text-shadow:0 0 30px #398fff66}
 .hero p{font-size:18px;color:#bdc5d2;margin:23px 0 28px}
 .actions{display:flex;gap:13px;flex-wrap:wrap}
 .primary,.secondary{display:inline-block;border-radius:30px;padding:14px 25px;font-size:13px;font-weight:650}
@@ -35,13 +36,14 @@ nav a:hover{color:#76baff}
 .secondary{border:1px solid #ffffff80;color:#fff}
 .primary:hover{background:#b9d9ff}
 .secondary:hover{background:#ffffff15}
-.hero-visual{height:390px;flex:1;min-width:250px;display:flex;justify-content:center;align-items:center}
-.device{width:160px;height:330px;border:5px solid #777d8d;border-radius:35px;background:linear-gradient(145deg,#7f8799,#1c2331 50%,#05070d);position:relative;box-shadow:0 0 40px #388dff44,0 25px 65px #000}
-.device:before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:62px;height:17px;background:#030408;border-radius:20px;z-index:3}
-.device:after{content:"";position:absolute;inset:30px 8px 8px;border-radius:24px;background:linear-gradient(145deg,#101b32,#080b15 50%,#243d69)}
-.device.back{transform:rotate(-13deg) translateX(30px);z-index:2}
-.device.front{transform:rotate(9deg) translateX(-25px);z-index:3}
-.ticker{overflow:hidden;border-top:1px solid #4b8dce;border-bottom:1px solid #4b8dce;background:#07101d;padding:15px 0;white-space:nowrap;position:relative;z-index:1}
+.hero-visual{height:390px;flex:1;min-width:250px;display:flex;justify-content:center;align-items:center;position:relative}
+.hero-visual:before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#167cff25;filter:blur(65px)}
+.hero-phone{width:155px;height:315px;border:5px solid #9ca8bb;border-radius:34px;background:linear-gradient(145deg,#8996ac,#171e2d 50%,#05070d);position:relative;box-shadow:0 0 45px #388dff55,0 25px 65px #000;z-index:2}
+.hero-phone:before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:62px;height:17px;background:#030408;border-radius:20px;z-index:3}
+.hero-phone:after{content:"";position:absolute;inset:30px 8px 8px;border-radius:24px;background:radial-gradient(circle at 70% 30%,#527db8,#101b32 48%,#050914 80%)}
+.hero-phone.back{transform:rotate(-13deg) translateX(30px);z-index:1}
+.hero-phone.front{transform:rotate(9deg) translateX(-25px)}
+.ticker{overflow:hidden;border-top:1px solid #4b8dce;border-bottom:1px solid #4b8dce;background:#07101deF;padding:15px 0;white-space:nowrap;position:relative;z-index:1}
 .ticker-track{display:flex;width:max-content;animation:scroll 28s linear infinite}
 .ticker span{font-size:13px;letter-spacing:2px;font-weight:700;padding:0 28px;color:#dceaff}
 .ticker b{color:#62aaff}
@@ -51,10 +53,10 @@ nav a:hover{color:#76baff}
 .section-heading h2{font-size:clamp(32px,5vw,48px);letter-spacing:-1.5px}
 .section-heading p{color:#9ba8bb;margin-top:12px;font-size:14px}
 .featured-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.feature-card,.card{background:linear-gradient(145deg,#121b2b,#080b12);border:1px solid #55769b77;border-radius:17px;text-align:center;padding:20px 14px}
-.feature-card:hover,.card:hover{border-color:#76baff;box-shadow:0 0 25px #2476cf33}
-.feature-art,.card-art{height:145px;display:flex;align-items:center;justify-content:center}
-.mini-phone{width:70px;height:130px;border:3px solid #aab5c8;border-radius:17px;background:linear-gradient(145deg,#6f7c94,#101522);box-shadow:0 0 25px #398fff44}
+.feature-card,.card{background:linear-gradient(145deg,#121b2b,#080b12);border:1px solid #55769b77;border-radius:17px;text-align:center;padding:20px 14px;transition:.25s;overflow:hidden}
+.feature-card:hover,.card:hover,.coming-card:hover{border-color:#76baff;box-shadow:0 0 25px #2476cf55;transform:translateY(-4px)}
+.product-image{height:170px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-image svg{height:155px;max-width:100%;filter:drop-shadow(0 12px 18px #0009)}
 .feature-card h3,.card h3{font-size:16px;margin:10px 0}
 .feature-card p,.card p{font-size:13px;color:#b8c5d7}
 .feature-card a{display:inline-block;margin-top:15px;border:1px solid #8cbfff;border-radius:25px;padding:9px 20px;font-size:12px}
@@ -71,6 +73,13 @@ nav a:hover{color:#76baff}
 .card button,.checkout{width:100%;border:0;border-radius:25px;padding:13px;background:#fff;color:#080b12;margin-top:12px;font-size:13px;font-weight:700}
 .card button:hover,.checkout:hover{background:#a9d2ff}
 .card button:disabled,.checkout:disabled{opacity:.5;cursor:not-allowed}
+.coming-section{background:#050912;padding:75px 7%;position:relative;z-index:1}
+.coming-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.coming-card{background:linear-gradient(145deg,#111c2d,#070b13);border:1px solid #405675;border-radius:17px;text-align:center;padding:22px 12px;transition:.25s}
+.coming-art{height:115px;display:flex;align-items:center;justify-content:center;font-size:65px;filter:drop-shadow(0 0 17px #398fff66)}
+.coming-card h3{font-size:15px;margin:8px 0}
+.coming-card p{font-size:12px;color:#aab5c7;min-height:32px}
+.coming-badge{display:inline-block;margin-top:13px;padding:6px 11px;border-radius:20px;background:#123b23;border:1px solid #35c66a;color:#67ef91;font-size:10px;font-weight:800;letter-spacing:1.5px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
 .step{padding:28px 15px;text-align:center;border:1px solid #52749a66;border-radius:15px;background:#0b1422}
 .step .number{font-size:25px;color:#86bcff;font-weight:750}
@@ -91,6 +100,7 @@ footer strong{font-size:20px;letter-spacing:3px;color:#fff}
 .total{display:flex;justify-content:space-between;font-weight:700;margin:25px 0}
 .basket small{color:#aab5c7;line-height:1.6;display:block;margin-top:15px}
 #paymentMessage{font-size:13px;line-height:1.5;color:#a9d2ff;margin-top:15px}
+@media(max-width:900px){.coming-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:800px){.featured-grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:65px;min-height:530px}.hero-visual{min-width:200px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
 header{height:65px;padding:0 4%}.logo{font-size:16px;letter-spacing:2px}
@@ -98,27 +108,34 @@ nav{gap:10px;font-size:10px}.header-actions{gap:5px}.bag{padding:8px 10px}
 .hero{display:block;padding:60px 6% 20px;text-align:center}.hero-copy{margin:auto}
 .hero h1{font-size:53px;letter-spacing:-2.5px}.hero p{font-size:15px}
 .actions{justify-content:center}.hero-visual{height:300px;margin-top:15px}
-.device{width:125px;height:255px}.section{padding:55px 4%}
+.hero-phone{width:125px;height:255px}.section{padding:55px 4%}
 .featured-grid{gap:10px}.feature-card{padding:12px 8px}
 .steps{grid-template-columns:1fr}.catalog{padding:55px 4%}
-.grid{gap:10px}.card{padding:12px}.card-art{height:115px}
+.grid{gap:10px}.card{padding:12px}.product-image{height:125px}
+.coming-section{padding:55px 4%}.coming-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.coming-card{padding:15px 8px}.coming-art{height:90px;font-size:52px}
 }
 </style>
-<script src="https://secure.helcim.app/helcim-pay/services/start.js"></script>
 </head>
 <body>
-<canvas id="lightning"></canvas>
-<div class="promo"><span>⚡</span> WELCOME TO SYNQ SUPPLY &nbsp; | &nbsp; EXPLORE THE COLLECTION <span>⚡</span></div>
+<canvas id="storm"></canvas>
+
+<div class="promo"><span>⚡</span> WELCOME TO SYNQ SUPPLY &nbsp; | &nbsp; PREMIUM TECHNOLOGY <span>⚡</span></div>
+
 <header>
 <a class="logo" href="#">SYNQ <span>SUPPLY</span></a>
 <nav>
-<a href="#home">Home</a><a href="#featured">Featured</a>
-<a href="#shop" onclick="showCatalog()">Shop</a><a href="#about">About</a>
+<a href="#home">Home</a>
+<a href="#featured">Featured</a>
+<a href="#shop" onclick="showCatalog()">Shop</a>
+<a href="#coming">Coming Soon</a>
+<a href="#about">About</a>
 </nav>
 <div class="header-actions">
 <button class="bag" onclick="toggleBasket()">Bag (<span id="count">0</span>)</button>
 </div>
 </header>
+
 <main>
 <section class="hero" id="home">
 <div class="hero-copy">
@@ -127,45 +144,107 @@ nav{gap:10px;font-size:10px}.header-actions{gap:5px}.bag{padding:8px 10px}
 <p>Power. Performance. Innovation.</p>
 <div class="actions">
 <a class="primary" href="#shop" onclick="showCatalog()">Shop iPhone →</a>
-<a class="secondary" href="#about">Learn More</a>
+<a class="secondary" href="#coming">Explore what's next</a>
 </div>
 </div>
-<div class="hero-visual"><div class="device back"></div><div class="device front"></div></div>
+<div class="hero-visual">
+<div class="hero-phone back"></div>
+<div class="hero-phone front"></div>
+</div>
 </section>
+
 <div class="ticker"><div class="ticker-track">
-<span>SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b> </span>
-<span>SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b> </span>
+<span>SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b></span>
+<span>SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b></span>
 </div></div>
+
 <section class="section" id="featured">
-<div class="section-heading"><div class="eyebrow">FEATURED MODELS</div>
-<h2>The latest from SYNQ SUPPLY.</h2><p>Explore selected models from our collection.</p></div>
+<div class="section-heading">
+<div class="eyebrow">FEATURED MODELS</div>
+<h2>The latest from SYNQ SUPPLY.</h2>
+<p>Explore selected models from our collection.</p>
+</div>
 <div class="featured-grid" id="featuredGrid"></div>
 </section>
+
 <section class="collection-intro">
-<div class="eyebrow">THE FULL COLLECTION</div><h2>Find your perfect iPhone.</h2>
+<div class="eyebrow">THE FULL COLLECTION</div>
+<h2>Find your perfect iPhone.</h2>
 <p>Explore models and available storage options.</p>
 <a class="primary" href="#shop" onclick="showCatalog()">Browse All iPhones →</a>
 </section>
+
+<section class="coming-section" id="coming">
+<div class="section-heading">
+<div class="eyebrow">EXPANDING THE COLLECTION</div>
+<h2>More is coming.</h2>
+<p>New Apple product categories are on the way to SYNQ SUPPLY.</p>
+</div>
+<div class="coming-grid">
+<article class="coming-card">
+<div class="coming-art">💻</div>
+<h3>MacBooks</h3>
+<p>MacBook Air and MacBook Pro</p>
+<span class="coming-badge">COMING SOON</span>
+</article>
+<article class="coming-card">
+<div class="coming-art">📱</div>
+<h3>iPads</h3>
+<p>iPad, iPad Air, Pro and mini</p>
+<span class="coming-badge">COMING SOON</span>
+</article>
+<article class="coming-card">
+<div class="coming-art">🎧</div>
+<h3>AirPods</h3>
+<p>AirPods, Pro and Max</p>
+<span class="coming-badge">COMING SOON</span>
+</article>
+<article class="coming-card">
+<div class="coming-art">⌚</div>
+<h3>Apple Watch</h3>
+<p>Ultra, Series and SE</p>
+<span class="coming-badge">COMING SOON</span>
+</article>
+<article class="coming-card">
+<div class="coming-art">🔌</div>
+<h3>Accessories</h3>
+<p>AirTags, Pencil, MagSafe and more</p>
+<span class="coming-badge">COMING SOON</span>
+</article>
+</div>
+</section>
+
 <section class="section">
-<div class="section-heading"><div class="eyebrow">HOW TO ORDER</div>
-<h2>Simple. Straightforward.</h2><p>Choose your iPhone and check out securely.</p></div>
+<div class="section-heading">
+<div class="eyebrow">HOW TO ORDER</div>
+<h2>Simple. Straightforward.</h2>
+<p>Choose your iPhone and check out securely.</p>
+</div>
 <div class="steps">
 <div class="step"><div class="number">01</div><h3>Choose</h3><p>Select your preferred model, storage and color preference.</p></div>
 <div class="step"><div class="number">02</div><h3>Add to Bag</h3><p>Review your selections and displayed total.</p></div>
 <div class="step"><div class="number">03</div><h3>Checkout</h3><p>Continue to secure card checkout when payment is enabled.</p></div>
 </div>
 </section>
+
 <section class="about" id="about">
-<div class="eyebrow">SYNQ SUPPLY</div><h2>Let's get you connected.</h2>
+<div class="eyebrow">SYNQ SUPPLY</div>
+<h2>Let's get you connected.</h2>
 <p>Discover your next iPhone with SYNQ SUPPLY. Browse the collection and select your preferred configuration.</p>
 <a class="secondary" href="mailto:rllydae@gmail.com">Contact SYNQ SUPPLY →</a>
 </section>
+
 <section class="catalog" id="shop">
-<div class="section-heading"><div class="eyebrow">SHOP SYNQ SUPPLY</div>
-<h2>Explore the collection.</h2><p>Choose a model to see available storage and listed prices.</p></div>
-<div class="filters" id="filters"></div><div class="grid" id="products"></div>
+<div class="section-heading">
+<div class="eyebrow">SHOP SYNQ SUPPLY</div>
+<h2>Explore the collection.</h2>
+<p>Choose a model to see available storage and listed prices.</p>
+</div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="products"></div>
 </section>
 </main>
+
 <aside class="basket" id="basket">
 <div class="basket-head"><h2>Your Bag</h2><button onclick="toggleBasket()">×</button></div>
 <div id="basketItems">Your bag is empty.</div>
@@ -174,16 +253,20 @@ nav{gap:10px;font-size:10px}.header-actions{gap:5px}.bag{padding:8px 10px}
 <div id="paymentMessage"></div>
 <small>Prices are displayed in USD. Please review your order details before paying. Contact SYNQ SUPPLY if you need assistance.</small>
 </aside>
+
 <footer>
 <div class="footer-row">
 <div><strong>SYNQ SUPPLY</strong><br>Premium technology. Elevated experience.</div>
 <div><a href="#home">Home</a> &nbsp; <a href="#featured">Featured</a> &nbsp; <a href="#shop" onclick="showCatalog()">Shop</a> &nbsp; <a href="mailto:rllydae@gmail.com">Contact</a></div>
-</div><br>
+</div>
+<br>
 © 2026 SYNQ SUPPLY. All rights reserved.<br>
 SYNQ SUPPLY is an independent retailer and is not affiliated with, sponsored by, or endorsed by Apple Inc. iPhone is a trademark of Apple Inc.
 </footer>
+
 <script>
 const API_URL="https://synq-supply.onrender.com";
+
 const data=[
 ["iPhone 11 Pro",{"64GB":144.99,"128GB":154.99,"256GB":165.99}],
 ["iPhone 11 Pro Max",{"64GB":160.99,"128GB":180.99}],
@@ -211,33 +294,77 @@ const data=[
 ["iPhone 18 Pro",{"256GB":980.99,"512GB":1010.99,"1TB":1160.99,"2TB":1310.99}],
 ["iPhone 18 Pro Max",{"256GB":1110.99,"512GB":1210.99,"1TB":1510.99,"2TB":1710.99}]
 ];
+
 let filter="all",bag=[],checkoutBusy=false;
 const fmt=n=>"$"+Number(n).toFixed(2);
+
+/* Custom illustrated product previews */
+function phoneImage(model,index){
+const colors=["#a9b8cc","#6d829e","#c5cbd5","#7f8ca2","#536d91"];
+const body=colors[index%colors.length];
+const cameraCount=model.includes("Pro")?3:2;
+let cameras="";
+for(let i=0;i<cameraCount;i++){
+const x=29+(i%2)*19;
+const y=31+Math.floor(i/2)*19;
+cameras+=`<circle cx="${x}" cy="${y}" r="7" fill="#111827" stroke="#8998ad" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="3" fill="#344b69"/>`;
+}
+return `<svg viewBox="0 0 110 175" role="img" aria-label="${model} illustrated phone preview">
+<defs><linearGradient id="metal${index}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6edf7"/><stop offset=".35" stop-color="${body}"/><stop offset="1" stop-color="#263347"/></linearGradient><linearGradient id="screen${index}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#244d80"/><stop offset=".5" stop-color="#101a30"/><stop offset="1" stop-color="#080d18"/></linearGradient></defs>
+<rect x="18" y="5" width="74" height="164" rx="15" fill="url(#metal${index})" stroke="#d4e1f2" stroke-width="1.5"/>
+<rect x="23" y="10" width="64" height="154" rx="12" fill="#080b12"/>
+<rect x="27" y="14" width="56" height="146" rx="10" fill="url(#screen${index})"/>
+<path d="M28 117 Q55 70 82 90 L82 159 L28 159Z" fill="#397bc4" opacity=".28"/>
+<rect x="34" y="17" width="42" height="12" rx="7" fill="#05070c"/>
+<rect x="24" y="18" width="38" height="43" rx="9" fill="url(#metal${index})" stroke="#c1cede" stroke-width=".8"/>
+${cameras}
+<circle cx="31" cy="56" r="2.5" fill="#dceaff"/>
+</svg>`;
+}
+
 function showCatalog(f="all"){
-filter=f;document.getElementById("shop").classList.add("open");render();
+filter=f;
+document.getElementById("shop").classList.add("open");
+render();
 setTimeout(()=>document.getElementById("shop").scrollIntoView({behavior:"smooth"}),30);
 }
+
 function renderFeatured(){
 const ids=[24,23,22,21];
 document.getElementById("featuredGrid").innerHTML=ids.map(id=>{
 const x=data[id],storage=Object.keys(x[1])[0];
-return `<article class="feature-card"><div class="feature-art"><div class="mini-phone"></div></div><h3>${x[0]}</h3><p>From ${fmt(x[1][storage])}</p><a href="#shop" onclick="showCatalog('${x[0].includes('Pro')?'Pro':'all'}')">Shop Now →</a></article>`;
+return `<article class="feature-card">
+<div class="product-image">${phoneImage(x[0],id)}</div>
+<h3>${x[0]}</h3>
+<p>From ${fmt(x[1][storage])}</p>
+<a href="#shop" onclick="showCatalog('${x[0].includes('Pro')?'Pro':'all'}')">Shop Now →</a>
+</article>`;
 }).join("");
 }
+
 function render(){
 const filters=["all","11","12","13","14","15","16","17","18","Pro"];
 document.getElementById("filters").innerHTML=filters.map(f=>`<button class="filter ${f===filter?'active':''}" onclick="setFilter('${f}')">${f==="all"?"All models":f==="Pro"?"Pro models":"iPhone "+f}</button>`).join("");
+
 const items=data.filter(x=>filter==="all"||x[0].includes(filter==="Pro"?"Pro":"iPhone "+filter));
 document.getElementById("products").innerHTML=items.map(x=>{
 const id=data.indexOf(x),sizes=Object.keys(x[1]);
-return `<article class="card"><div class="card-art"><div class="mini-phone"></div></div>
-<h3>${x[0]}</h3><p>Choose your configuration.</p>
+return `<article class="card">
+<div class="product-image">${phoneImage(x[0],id)}</div>
+<h3>${x[0]}</h3>
+<p>Choose your configuration.</p>
 <select id="storage${id}" onchange="updatePrice(${id})">${sizes.map(s=>`<option>${s}</option>`).join("")}</select>
 <div style="font-size:21px;font-weight:650;margin:14px" id="price${id}">${fmt(x[1][sizes[0]])}</div>
-<select id="color${id}"><option value="Not specified">Color preference</option><option>Black</option><option>White</option><option>Silver</option><option>Gold</option><option>Blue</option><option>Other</option></select>
-<button onclick="add(${id})">Add to Bag</button></article>`;
+<select id="color${id}">
+<option value="Not specified">Color preference</option>
+<option>Black</option><option>White</option><option>Silver</option>
+<option>Gold</option><option>Blue</option><option>Other</option>
+</select>
+<button onclick="add(${id})">Add to Bag</button>
+</article>`;
 }).join("");
 }
+
 function setFilter(f){filter=f;render()}
 function updatePrice(id){
 const s=document.getElementById("storage"+id).value;
@@ -247,7 +374,8 @@ function add(id){
 const s=document.getElementById("storage"+id).value;
 const c=document.getElementById("color"+id).value;
 bag.push({model:data[id][0],storage:s,color:c,price:data[id][1][s]});
-renderBag();document.getElementById("basket").classList.add("open");
+renderBag();
+document.getElementById("basket").classList.add("open");
 }
 function renderBag(){
 document.getElementById("count").textContent=bag.length;
@@ -257,16 +385,19 @@ document.getElementById("total").textContent=fmt(bag.reduce((s,x)=>s+x.price,0))
 function removeItem(i){bag.splice(i,1);renderBag()}
 function toggleBasket(){document.getElementById("basket").classList.toggle("open")}
 function paymentMessage(message){document.getElementById("paymentMessage").textContent=message}
+
 async function startCheckout(){
 if(!bag.length){paymentMessage("Your bag is empty.");return}
 if(checkoutBusy)return;
 checkoutBusy=true;
 const button=document.getElementById("checkoutButton");
-button.disabled=true;button.textContent="Preparing secure checkout...";
+button.disabled=true;
+button.textContent="Preparing secure checkout...";
 paymentMessage("Connecting to secure payment...");
 try{
 const response=await fetch(API_URL+"/api/create-checkout",{
-method:"POST",headers:{"Content-Type":"application/json"},
+method:"POST",
+headers:{"Content-Type":"application/json"},
 body:JSON.stringify({items:bag.map(x=>({model:x.model,storage:x.storage,quantity:1}))})
 });
 const result=await response.json();
@@ -274,9 +405,15 @@ if(!response.ok||!result.checkoutToken)throw new Error(result.error||"Could not 
 if(typeof appendHelcimPayIframe!=="function")throw new Error("Secure checkout could not load. Please try again.");
 paymentMessage("Secure checkout is opening...");
 appendHelcimPayIframe(result.checkoutToken);
-}catch(error){paymentMessage(error.message||"Checkout could not be started. Please try again.");}
-finally{checkoutBusy=false;button.disabled=false;button.textContent="Continue to secure checkout"}
+}catch(error){
+paymentMessage(error.message||"Checkout could not be started. Please try again.");
+}finally{
+checkoutBusy=false;
+button.disabled=false;
+button.textContent="Continue to secure checkout";
 }
+}
+
 window.addEventListener("message",async function(event){
 if(event.origin!=="https://secure.helcim.app")return;
 let message=event.data;
@@ -287,45 +424,138 @@ let detail=message.eventMessage;
 if(typeof detail==="string"){try{detail=JSON.parse(detail)}catch{return}}
 if(!detail)return;
 if(detail.eventStatus==="ABORTED"||detail.eventStatus==="HIDE"){
-paymentMessage("Checkout was closed. Your bag is still saved.");return;
+paymentMessage("Checkout was closed. Your bag is still saved.");
+return;
 }
 if(detail.eventStatus!=="SUCCESS")return;
 paymentMessage("Payment submitted. Verifying transaction...");
 try{
 const verify=await fetch(API_URL+"/api/validate-payment",{
-method:"POST",headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-checkoutToken:token,
-rawDataResponse:detail.data,
-hash:detail.hash
-})
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({checkoutToken:token,rawDataResponse:detail.data,hash:detail.hash})
 });
 const result=await verify.json();
 if(!verify.ok||!result.verified)throw new Error(result.error||"Payment verification failed.");
-bag=[];renderBag();
+bag=[];
+renderBag();
 paymentMessage("Payment verified. Your transaction reference is "+result.transactionId+". Thank you for ordering with SYNQ SUPPLY!");
-}catch(error){paymentMessage(error.message||"We could not verify the payment. Please contact SYNQ SUPPLY before trying again.");}
-});
-renderFeatured();render();renderBag();
-/* LIGHTNING EFFECT */
-(function(){
-const canvas=document.getElementById("lightning"),ctx=canvas.getContext("2d");
-let bolts=[],nextStrike=0,last=0,flash=0;
-function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(d,0,0,d,0,0)}
-addEventListener("resize",resize);resize();
-function bolt(x,y,ex,ey,depth=0){
-let pts=[{x,y}],steps=16,cx=x,cy=y;
-for(let i=1;i<=steps;i++){cy=y+(ey-y)*i/steps;cx=x+(ex-x)*i/steps+(Math.random()-.5)*38;pts.push({x:cx,y:cy})}
-bolts.push({pts,life:1,width:depth?1:1.8});
-if(depth<2)for(let i=3;i<pts.length-2;i++)if(Math.random()<.09)bolt(pts[i].x,pts[i].y,pts[i].x+(Math.random()-.5)*130,pts[i].y+80+Math.random()*90,depth+1);
+}catch(error){
+paymentMessage(error.message||"We could not verify the payment. Please contact SYNQ SUPPLY before trying again.");
 }
-function strike(){let x=Math.random()*innerWidth;bolt(x,-5,x+(Math.random()-.5)*innerWidth*.3,innerHeight*(.35+Math.random()*.45));flash=.035}
-function draw(t){
-let dt=Math.min((t-last)/1000,.05);last=t;ctx.clearRect(0,0,innerWidth,innerHeight);
-if(t>nextStrike){strike();nextStrike=t+1200+Math.random()*1900}
-if(flash>0){ctx.fillStyle="rgba(130,185,255,"+flash+")";ctx.fillRect(0,0,innerWidth,innerHeight);flash=Math.max(0,flash-dt*.12)}
-bolts.forEach(b=>{ctx.save();ctx.globalAlpha=b.life;ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowBlur=18;ctx.shadowColor="#398cff";ctx.strokeStyle="#5aaaff";ctx.lineWidth=b.width*3;ctx.beginPath();b.pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.shadowBlur=7;ctx.strokeStyle="#e1f2ff";ctx.lineWidth=b.width*.65;ctx.stroke();ctx.restore();b.life-=dt*1.7});
-bolts=bolts.filter(b=>b.life>0);requestAnimationFrame(draw);
+});
+
+renderFeatured();
+render();
+renderBag();
+
+/* BLUE RAIN + LIGHTNING. NO SOUND. */
+(function(){
+const canvas=document.getElementById("storm");
+const ctx=canvas.getContext("2d");
+let width=0,height=0,dpr=1,bolts=[],rain=[],nextStrike=0,last=0,flash=0;
+
+function resize(){
+dpr=Math.min(window.devicePixelRatio||1,2);
+width=window.innerWidth;
+height=window.innerHeight;
+canvas.width=width*dpr;
+canvas.height=height*dpr;
+canvas.style.width=width+"px";
+canvas.style.height=height+"px";
+ctx.setTransform(dpr,0,0,dpr,0,0);
+rain=Array.from({length:Math.min(180,Math.floor(width/5))},()=>({
+x:Math.random()*width,y:Math.random()*height,
+length:8+Math.random()*18,speed:350+Math.random()*450,
+opacity:.12+Math.random()*.35
+}));
+}
+window.addEventListener("resize",resize);
+resize();
+
+function makeBolt(x,y,endX,endY,depth=0){
+const points=[{x,y}];
+const steps=17;
+for(let i=1;i<=steps;i++){
+const progress=i/steps;
+points.push({
+x:x+(endX-x)*progress+(Math.random()-.5)*34,
+y:y+(endY-y)*progress
+});
+}
+bolts.push({points,life:1,width:depth?1:2});
+if(depth<2){
+for(let i=4;i<points.length-2;i++){
+if(Math.random()<.13){
+makeBolt(points[i].x,points[i].y,
+points[i].x+(Math.random()-.5)*140,
+points[i].y+70+Math.random()*100,depth+1);
+}
+}
+}
+}
+
+function strike(){
+const x=Math.random()*width;
+makeBolt(x,-5,x+(Math.random()-.5)*width*.35,height*(.35+Math.random()*.5));
+flash=.055;
+}
+
+function draw(time){
+const dt=Math.min((time-last)/1000,.05);
+last=time;
+ctx.clearRect(0,0,width,height);
+
+/* Rain */
+ctx.save();
+ctx.lineWidth=1;
+rain.forEach(drop=>{
+ctx.globalAlpha=drop.opacity;
+ctx.strokeStyle="#8fc8ff";
+ctx.beginPath();
+ctx.moveTo(drop.x,drop.y);
+ctx.lineTo(drop.x-3,drop.y+drop.length);
+ctx.stroke();
+drop.y+=drop.speed*dt;
+drop.x-=drop.speed*.08*dt;
+if(drop.y>height){drop.y=-20;drop.x=Math.random()*width;}
+if(drop.x<0)drop.x=width;
+});
+ctx.restore();
+
+/* Lightning strikes */
+if(time>nextStrike){
+strike();
+nextStrike=time+1800+Math.random()*2600;
+}
+if(flash>0){
+ctx.fillStyle="rgba(105,170,255,"+flash+")";
+ctx.fillRect(0,0,width,height);
+flash=Math.max(0,flash-dt*.16);
+}
+
+/* Draw lightning */
+bolts.forEach(b=>{
+ctx.save();
+ctx.globalAlpha=b.life;
+ctx.lineCap="round";
+ctx.lineJoin="round";
+ctx.shadowBlur=20;
+ctx.shadowColor="#398cff";
+ctx.strokeStyle="#5aaaff";
+ctx.lineWidth=b.width*3;
+ctx.beginPath();
+b.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+ctx.stroke();
+ctx.shadowBlur=8;
+ctx.strokeStyle="#e1f2ff";
+ctx.lineWidth=b.width*.65;
+ctx.stroke();
+ctx.restore();
+b.life-=dt*1.5;
+});
+bolts=bolts.filter(b=>b.life>0);
+requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
 })();
