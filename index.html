@@ -11,22 +11,22 @@ html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#03050a;color:#fff;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
-#lightning{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.65}
+#lightning{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
 header,.promo,main,footer,.basket{position:relative}
 header,.promo,main,footer{z-index:1}
 .promo{text-align:center;padding:10px;background:#080d18;border-bottom:1px solid #24344e;font-size:11px;letter-spacing:.5px;color:#dceaff}
-.promo span{color:#83bdff}
+.promo span,.eyebrow{color:#83bdff}
 header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#05070bdc;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff18;position:sticky;top:0}
 .logo{font-size:23px;font-weight:850;letter-spacing:3px}
 .logo span{font-weight:300;color:#aebbd0}
-nav{display:flex;gap:30px;font-size:13px;color:#d1d7e2}
+nav{display:flex;gap:25px;font-size:13px;color:#d1d7e2}
 nav a:hover{color:#76baff}
-.header-actions{display:flex;align-items:center;gap:22px}
+.header-actions{display:flex;align-items:center;gap:12px}
 .bag{border:1px solid #ffffff44;background:#ffffff0b;color:#fff;border-radius:30px;padding:9px 15px;font-size:12px}
-.hero{min-height:590px;padding:95px 7% 45px;display:flex;align-items:center;justify-content:space-between;gap:35px;position:relative;overflow:hidden;background:linear-gradient(90deg,#03050af5 0%,#03050acc 48%,#03050a55 100%)}
+.hero{min-height:570px;padding:90px 7% 45px;display:flex;align-items:center;justify-content:space-between;gap:35px;background:linear-gradient(90deg,#03050af5,#03050a88)}
 .hero-copy{max-width:570px;position:relative;z-index:2}
-.eyebrow{font-size:11px;letter-spacing:4px;color:#8ebfff;margin-bottom:20px}
-.hero h1{font-size:clamp(48px,7vw,88px);line-height:.99;letter-spacing:-4px;font-weight:750}
+.eyebrow{font-size:11px;letter-spacing:4px;margin-bottom:20px}
+.hero h1{font-size:clamp(48px,7vw,88px);line-height:.99;letter-spacing:-4px}
 .hero h1 span{color:#a9cfff}
 .hero p{font-size:18px;color:#bdc5d2;margin:23px 0 28px}
 .actions{display:flex;gap:13px;flex-wrap:wrap}
@@ -35,53 +35,42 @@ nav a:hover{color:#76baff}
 .secondary{border:1px solid #ffffff80;color:#fff}
 .primary:hover{background:#b9d9ff}
 .secondary:hover{background:#ffffff15}
-.hero-visual{height:420px;flex:1;min-width:280px;position:relative;display:flex;justify-content:center;align-items:center}
-.device{width:175px;height:345px;border:5px solid #777d8d;border-radius:35px;background:linear-gradient(145deg,#7f8799,#1c2331 50%,#05070d);position:relative;box-shadow:0 0 40px #388dff44,0 25px 65px #000}
+.hero-visual{height:390px;flex:1;min-width:250px;display:flex;justify-content:center;align-items:center}
+.device{width:160px;height:330px;border:5px solid #777d8d;border-radius:35px;background:linear-gradient(145deg,#7f8799,#1c2331 50%,#05070d);position:relative;box-shadow:0 0 40px #388dff44,0 25px 65px #000}
 .device:before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:62px;height:17px;background:#030408;border-radius:20px;z-index:3}
-.device:after{content:"";position:absolute;inset:30px 8px 8px;border-radius:24px;background:radial-gradient(circle at 70% 25%,#d8e9ff,transparent 3%),linear-gradient(145deg,#101b32,#080b15 50%,#243d69)}
-.device.back{transform:rotate(-13deg) translateX(35px);background:linear-gradient(145deg,#c3c8d1,#343b49 55%,#090c13);z-index:2}
-.device.front{transform:rotate(9deg) translateX(-30px);z-index:3}
-.lens{position:absolute;top:17px;left:15px;width:72px;height:72px;border-radius:20px;background:linear-gradient(145deg,#555d6c,#151a24);z-index:4;box-shadow:inset 0 0 0 2px #aab2c2}
-.lens:before,.lens:after{content:"";position:absolute;width:22px;height:22px;border:3px solid #111722;border-radius:50%;background:radial-gradient(circle,#6a9aca,#080b12 65%)}
-.lens:before{top:9px;left:9px}
-.lens:after{right:8px;bottom:9px}
+.device:after{content:"";position:absolute;inset:30px 8px 8px;border-radius:24px;background:linear-gradient(145deg,#101b32,#080b15 50%,#243d69)}
+.device.back{transform:rotate(-13deg) translateX(30px);z-index:2}
+.device.front{transform:rotate(9deg) translateX(-25px);z-index:3}
 .ticker{overflow:hidden;border-top:1px solid #4b8dce;border-bottom:1px solid #4b8dce;background:#07101d;padding:15px 0;white-space:nowrap;position:relative;z-index:1}
 .ticker-track{display:flex;width:max-content;animation:scroll 28s linear infinite}
 .ticker span{font-size:13px;letter-spacing:2px;font-weight:700;padding:0 28px;color:#dceaff}
 .ticker b{color:#62aaff}
 @keyframes scroll{to{transform:translateX(-50%)}}
-.section{position:relative;z-index:1;padding:75px 7%;background:#03050ae8}
+.section{position:relative;z-index:1;padding:70px 7%;background:#03050ae8}
 .section-heading{text-align:center;margin-bottom:35px}
 .section-heading h2{font-size:clamp(32px,5vw,48px);letter-spacing:-1.5px}
 .section-heading p{color:#9ba8bb;margin-top:12px;font-size:14px}
 .featured-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.feature-card{background:linear-gradient(145deg,#121b2b,#080b12);border:1px solid #55769b77;border-radius:17px;overflow:hidden;text-align:center;padding:22px 14px;transition:.25s}
-.feature-card:hover{transform:translateY(-5px);border-color:#76baff;box-shadow:0 0 25px #2476cf33}
-.feature-art{height:170px;display:flex;align-items:center;justify-content:center}
-.mini-phone{width:75px;height:140px;border:3px solid #aab5c8;border-radius:17px;background:linear-gradient(145deg,#6f7c94,#101522);box-shadow:0 0 25px #398fff44;position:relative}
-.mini-phone:before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:27px;height:7px;background:#05070b;border-radius:8px}
-.mini-phone:after{content:"";position:absolute;inset:17px 4px 4px;border-radius:10px;background:linear-gradient(145deg,#152b4e,#080d19,#4775b0)}
-.feature-card h3{font-size:16px;margin:10px 0 5px}
-.feature-card p{font-size:13px;color:#b8c5d7}
+.feature-card,.card{background:linear-gradient(145deg,#121b2b,#080b12);border:1px solid #55769b77;border-radius:17px;text-align:center;padding:20px 14px}
+.feature-card:hover,.card:hover{border-color:#76baff;box-shadow:0 0 25px #2476cf33}
+.feature-art,.card-art{height:145px;display:flex;align-items:center;justify-content:center}
+.mini-phone{width:70px;height:130px;border:3px solid #aab5c8;border-radius:17px;background:linear-gradient(145deg,#6f7c94,#101522);box-shadow:0 0 25px #398fff44}
+.feature-card h3,.card h3{font-size:16px;margin:10px 0}
+.feature-card p,.card p{font-size:13px;color:#b8c5d7}
 .feature-card a{display:inline-block;margin-top:15px;border:1px solid #8cbfff;border-radius:25px;padding:9px 20px;font-size:12px}
-.feature-card a:hover{background:#fff;color:#05070b}
-.collection-intro{text-align:center;padding:75px 15px;background:linear-gradient(180deg,#050912,#07101d)}
-.collection-intro h2{font-size:clamp(34px,5vw,53px);letter-spacing:-2px}
+.collection-intro{text-align:center;padding:70px 15px;background:linear-gradient(180deg,#050912,#07101d)}
+.collection-intro h2{font-size:clamp(34px,5vw,53px)}
 .collection-intro p{color:#aab5c7;margin:13px 0 24px}
 .catalog{display:none;padding:65px 7%;background:#060a12;position:relative;z-index:1}
 .catalog.open{display:block}
 .filters{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:25px 0 35px}
 .filter{border:1px solid #53647b;border-radius:30px;padding:9px 16px;background:#101827;color:#dceaff;font-size:12px}
-.filter.active,.filter:hover{background:#fff;color:#05070b;border-color:#fff}
+.filter.active,.filter:hover{background:#fff;color:#05070b}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{background:linear-gradient(145deg,#121b2b,#080b12);border:1px solid #ffffff25;border-radius:17px;padding:22px;text-align:center}
-.card-art{height:155px;display:flex;align-items:center;justify-content:center}
-.card-art .mini-phone{width:70px;height:130px}
-.card h3{font-size:17px;margin:10px 0}
-.card p{font-size:12px;color:#aab5c7}
 .card select{width:100%;padding:11px;margin-top:10px;border:1px solid #53647b;border-radius:8px;background:#0b1220;color:white}
-.card button,.checkout{width:100%;border:0;border-radius:25px;padding:12px;background:#fff;color:#080b12;margin-top:12px;font-size:13px;font-weight:650}
+.card button,.checkout{width:100%;border:0;border-radius:25px;padding:13px;background:#fff;color:#080b12;margin-top:12px;font-size:13px;font-weight:700}
 .card button:hover,.checkout:hover{background:#a9d2ff}
+.card button:disabled,.checkout:disabled{opacity:.5;cursor:not-allowed}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
 .step{padding:28px 15px;text-align:center;border:1px solid #52749a66;border-radius:15px;background:#0b1422}
 .step .number{font-size:25px;color:#86bcff;font-weight:750}
@@ -93,68 +82,43 @@ nav a:hover{color:#76baff}
 footer{padding:35px 7%;background:#03050a;border-top:1px solid #ffffff20;color:#9ba8bb;font-size:12px;line-height:2}
 .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer strong{font-size:20px;letter-spacing:3px;color:#fff}
-footer a:hover{color:#fff}
-.basket{display:none;position:fixed;right:0;top:0;width:min(420px,100%);height:100vh;background:#080e19;z-index:30;box-shadow:0 0 0 100vmax #000b;padding:27px;overflow:auto;color:#fff}
+.basket{display:none;position:fixed;right:0;top:0;width:min(430px,100%);height:100vh;background:#080e19;z-index:30;box-shadow:0 0 0 100vmax #000b;padding:25px;overflow:auto;color:#fff}
 .basket.open{display:block}
 .basket-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.basket-head button{border:0;background:none;color:#fff;font-size:25px}
+.basket-head button{border:0;background:none;color:#fff;font-size:27px}
 .basket-item{padding:15px 0;border-bottom:1px solid #ffffff22;font-size:13px;display:flex;justify-content:space-between;gap:12px}
 .basket-item button{border:0;background:none;color:#86bcff;font-size:12px}
 .total{display:flex;justify-content:space-between;font-weight:700;margin:25px 0}
 .basket small{color:#aab5c7;line-height:1.6;display:block;margin-top:15px}
-@media(max-width:800px){
- .featured-grid{grid-template-columns:repeat(2,1fr)}
- .hero{padding-top:65px;min-height:530px}
- .hero-visual{min-width:200px}
- .device{width:135px;height:285px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+#paymentMessage{font-size:13px;line-height:1.5;color:#a9d2ff;margin-top:15px}
+@media(max-width:800px){.featured-grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:65px;min-height:530px}.hero-visual{min-width:200px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
- header{height:65px;padding:0 4%}
- .logo{font-size:17px;letter-spacing:2px}
- nav{gap:12px;font-size:10px}
- .header-actions{gap:7px}
- .bag{padding:8px 10px}
- .hero{display:block;padding:65px 6% 20px;text-align:center}
- .hero-copy{margin:auto}
- .hero h1{font-size:53px;letter-spacing:-2.5px}
- .hero p{font-size:15px}
- .actions{justify-content:center}
- .hero-visual{height:320px;margin-top:15px}
- .device{width:125px;height:255px}
- .section{padding:55px 4%}
- .featured-grid{gap:10px}
- .feature-card{padding:12px 8px}
- .feature-art{height:135px}
- .mini-phone{width:65px;height:120px}
- .steps{grid-template-columns:1fr}
- .catalog{padding:55px 4%}
- .grid{gap:10px}
- .card{padding:12px}
- .card-art{height:120px}
- .card-art .mini-phone{width:58px;height:105px}
+header{height:65px;padding:0 4%}.logo{font-size:16px;letter-spacing:2px}
+nav{gap:10px;font-size:10px}.header-actions{gap:5px}.bag{padding:8px 10px}
+.hero{display:block;padding:60px 6% 20px;text-align:center}.hero-copy{margin:auto}
+.hero h1{font-size:53px;letter-spacing:-2.5px}.hero p{font-size:15px}
+.actions{justify-content:center}.hero-visual{height:300px;margin-top:15px}
+.device{width:125px;height:255px}.section{padding:55px 4%}
+.featured-grid{gap:10px}.feature-card{padding:12px 8px}
+.steps{grid-template-columns:1fr}.catalog{padding:55px 4%}
+.grid{gap:10px}.card{padding:12px}.card-art{height:115px}
 }
 </style>
+<script src="https://secure.helcim.app/helcim-pay/services/start.js"></script>
 </head>
 <body>
-
 <canvas id="lightning"></canvas>
-
 <div class="promo"><span>⚡</span> WELCOME TO SYNQ SUPPLY &nbsp; | &nbsp; EXPLORE THE COLLECTION <span>⚡</span></div>
-
 <header>
 <a class="logo" href="#">SYNQ <span>SUPPLY</span></a>
 <nav>
-<a href="#home">Home</a>
-<a href="#featured">Featured</a>
-<a href="#shop" onclick="showCatalog()">Shop</a>
-<a href="#about">About</a>
+<a href="#home">Home</a><a href="#featured">Featured</a>
+<a href="#shop" onclick="showCatalog()">Shop</a><a href="#about">About</a>
 </nav>
 <div class="header-actions">
 <button class="bag" onclick="toggleBasket()">Bag (<span id="count">0</span>)</button>
 </div>
 </header>
-
 <main>
 <section class="hero" id="home">
 <div class="hero-copy">
@@ -166,85 +130,60 @@ footer a:hover{color:#fff}
 <a class="secondary" href="#about">Learn More</a>
 </div>
 </div>
-<div class="hero-visual">
-<div class="device back"><div class="lens"></div></div>
-<div class="device front"></div>
-</div>
+<div class="hero-visual"><div class="device back"></div><div class="device front"></div></div>
 </section>
-
-<div class="ticker">
-<div class="ticker-track">
-<span>SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b> SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b></span>
-<span>SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b> SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b></span>
-</div>
-</div>
-
+<div class="ticker"><div class="ticker-track">
+<span>SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b> </span>
+<span>SYNQ SUPPLY <b>⚡</b> PREMIUM TECHNOLOGY <b>⚡</b> FIND YOUR NEXT IPHONE <b>⚡</b> </span>
+</div></div>
 <section class="section" id="featured">
-<div class="section-heading">
-<div class="eyebrow">FEATURED MODELS</div>
-<h2>The latest from SYNQ SUPPLY.</h2>
-<p>Explore selected models from our collection.</p>
-</div>
+<div class="section-heading"><div class="eyebrow">FEATURED MODELS</div>
+<h2>The latest from SYNQ SUPPLY.</h2><p>Explore selected models from our collection.</p></div>
 <div class="featured-grid" id="featuredGrid"></div>
 </section>
-
 <section class="collection-intro">
-<div class="eyebrow">THE FULL COLLECTION</div>
-<h2>Find your perfect iPhone.</h2>
+<div class="eyebrow">THE FULL COLLECTION</div><h2>Find your perfect iPhone.</h2>
 <p>Explore models and available storage options.</p>
 <a class="primary" href="#shop" onclick="showCatalog()">Browse All iPhones →</a>
 </section>
-
 <section class="section">
-<div class="section-heading">
-<div class="eyebrow">HOW TO ORDER</div>
-<h2>Simple. Straightforward.</h2>
-<p>Start with the iPhone you want.</p>
-</div>
+<div class="section-heading"><div class="eyebrow">HOW TO ORDER</div>
+<h2>Simple. Straightforward.</h2><p>Choose your iPhone and check out securely.</p></div>
 <div class="steps">
-<div class="step"><div class="number">01</div><h3>Choose</h3><p>Select your preferred iPhone model, storage and color preference.</p></div>
-<div class="step"><div class="number">02</div><h3>Enquire</h3><p>Send your selection to SYNQ SUPPLY so we can confirm availability and final details.</p></div>
-<div class="step"><div class="number">03</div><h3>Confirm</h3><p>Review the confirmed order, payment and delivery arrangements before completing your purchase.</p></div>
+<div class="step"><div class="number">01</div><h3>Choose</h3><p>Select your preferred model, storage and color preference.</p></div>
+<div class="step"><div class="number">02</div><h3>Add to Bag</h3><p>Review your selections and displayed total.</p></div>
+<div class="step"><div class="number">03</div><h3>Checkout</h3><p>Continue to secure card checkout when payment is enabled.</p></div>
 </div>
 </section>
-
 <section class="about" id="about">
-<div class="eyebrow">SYNQ SUPPLY</div>
-<h2>Let's get you connected.</h2>
-<p>Discover your next iPhone with SYNQ SUPPLY. Browse the collection, select your preferred configuration and contact us to confirm availability and order details.</p>
+<div class="eyebrow">SYNQ SUPPLY</div><h2>Let's get you connected.</h2>
+<p>Discover your next iPhone with SYNQ SUPPLY. Browse the collection and select your preferred configuration.</p>
 <a class="secondary" href="mailto:rllydae@gmail.com">Contact SYNQ SUPPLY →</a>
 </section>
-
 <section class="catalog" id="shop">
-<div class="section-heading">
-<div class="eyebrow">SHOP SYNQ SUPPLY</div>
-<h2>Explore the collection.</h2>
-<p>Choose a model to see available storage and listed prices.</p>
-</div>
-<div class="filters" id="filters"></div>
-<div class="grid" id="products"></div>
+<div class="section-heading"><div class="eyebrow">SHOP SYNQ SUPPLY</div>
+<h2>Explore the collection.</h2><p>Choose a model to see available storage and listed prices.</p></div>
+<div class="filters" id="filters"></div><div class="grid" id="products"></div>
 </section>
 </main>
-
 <aside class="basket" id="basket">
 <div class="basket-head"><h2>Your Bag</h2><button onclick="toggleBasket()">×</button></div>
 <div id="basketItems">Your bag is empty.</div>
 <div class="total"><span>Displayed total</span><span id="total">$0.00</span></div>
-<button class="checkout" onclick="sendEnquiry()">Continue with enquiry</button>
-<small>This is an enquiry basket. Availability, final pricing, delivery and payment details must be confirmed before an order is completed.</small>
+<button class="checkout" id="checkoutButton" onclick="startCheckout()">Continue to secure checkout</button>
+<div id="paymentMessage"></div>
+<small>Prices are displayed in USD. Please review your order details before paying. Contact SYNQ SUPPLY if you need assistance.</small>
 </aside>
-
 <footer>
 <div class="footer-row">
 <div><strong>SYNQ SUPPLY</strong><br>Premium technology. Elevated experience.</div>
 <div><a href="#home">Home</a> &nbsp; <a href="#featured">Featured</a> &nbsp; <a href="#shop" onclick="showCatalog()">Shop</a> &nbsp; <a href="mailto:rllydae@gmail.com">Contact</a></div>
-</div>
-<br>
+</div><br>
 © 2026 SYNQ SUPPLY. All rights reserved.<br>
 SYNQ SUPPLY is an independent retailer and is not affiliated with, sponsored by, or endorsed by Apple Inc. iPhone is a trademark of Apple Inc.
 </footer>
-
 <script>
+const API_URL="https://synq-supply.onrender.com";
 const data=[
 ["iPhone 11 Pro",{"64GB":144.99,"128GB":154.99,"256GB":165.99}],
 ["iPhone 11 Pro Max",{"64GB":160.99,"128GB":180.99}],
@@ -268,120 +207,127 @@ const data=[
 ["iPhone 16 Pro",{"128GB":644.99,"256GB":654.99}],
 ["iPhone 16 Pro Max",{"256GB":660.99,"512GB":677.99}],
 ["iPhone 17 Pro",{"256GB":685.99,"512GB":700.99}],
-["iPhone 17 Pro Max",{"256GB":690.99,"512GB":720.99,"1TB":780.99,"2TB":810.99}]
+["iPhone 17 Pro Max",{"256GB":690.99,"512GB":720.99,"1TB":780.99,"2TB":810.99}],
+["iPhone 18 Pro",{"256GB":980.99,"512GB":1010.99,"1TB":1160.99,"2TB":1310.99}],
+["iPhone 18 Pro Max",{"256GB":1110.99,"512GB":1210.99,"1TB":1510.99,"2TB":1710.99}]
 ];
-
-let filter="all",bag=[];
-const fmt=n=>"$"+n.toFixed(2);
-
+let filter="all",bag=[],checkoutBusy=false;
+const fmt=n=>"$"+Number(n).toFixed(2);
 function showCatalog(f="all"){
- if(f!=="all")filter=f;
- document.getElementById("shop").classList.add("open");
- render();
- setTimeout(()=>document.getElementById("shop").scrollIntoView({behavior:"smooth"}),30);
+filter=f;document.getElementById("shop").classList.add("open");render();
+setTimeout(()=>document.getElementById("shop").scrollIntoView({behavior:"smooth"}),30);
 }
 function renderFeatured(){
- const ids=[20,19,18,17];
- document.getElementById("featuredGrid").innerHTML=ids.map(id=>{
-  const x=data[id],storage=Object.keys(x[1])[0];
-  return `<article class="feature-card">
-   <div class="feature-art"><div class="mini-phone"></div></div>
-   <h3>${x[0]}</h3>
-   <p>From ${fmt(x[1][storage])}</p>
-   <a href="#shop" onclick="showCatalog('${x[0].includes('Pro')?'Pro':'all'}')">Shop Now →</a>
-  </article>`;
- }).join("");
+const ids=[24,23,22,21];
+document.getElementById("featuredGrid").innerHTML=ids.map(id=>{
+const x=data[id],storage=Object.keys(x[1])[0];
+return `<article class="feature-card"><div class="feature-art"><div class="mini-phone"></div></div><h3>${x[0]}</h3><p>From ${fmt(x[1][storage])}</p><a href="#shop" onclick="showCatalog('${x[0].includes('Pro')?'Pro':'all'}')">Shop Now →</a></article>`;
+}).join("");
 }
 function render(){
- const filters=["all","11","12","13","14","15","16","17","Pro"];
- document.getElementById("filters").innerHTML=filters.map(f=>`<button class="filter ${f===filter?'active':''}" onclick="setFilter('${f}')">${f==="all"?"All models":f==="Pro"?"Pro models":"iPhone "+f}</button>`).join("");
- let items=data.filter(x=>filter==="all"||x[0].includes(filter==="Pro"?"Pro":"iPhone "+filter));
- document.getElementById("products").innerHTML=items.map(x=>{
-  let id=data.indexOf(x),sizes=Object.keys(x[1]);
-  return `<article class="card">
-   <div class="card-art"><div class="mini-phone"></div></div>
-   <h3>${x[0]}</h3><p>Choose your configuration.</p>
-   <select id="storage${id}" onchange="updatePrice(${id})">${sizes.map(s=>`<option>${s}</option>`).join("")}</select>
-   <div style="font-size:21px;font-weight:650;margin:14px" id="price${id}">${fmt(x[1][sizes[0]])}</div>
-   <select id="color${id}"><option>Color preference</option><option>Black</option><option>White</option><option>Silver</option><option>Gold</option><option>Blue</option><option>Other</option></select>
-   <button onclick="add(${id})">Add to Bag</button>
-  </article>`;
- }).join("");
+const filters=["all","11","12","13","14","15","16","17","18","Pro"];
+document.getElementById("filters").innerHTML=filters.map(f=>`<button class="filter ${f===filter?'active':''}" onclick="setFilter('${f}')">${f==="all"?"All models":f==="Pro"?"Pro models":"iPhone "+f}</button>`).join("");
+const items=data.filter(x=>filter==="all"||x[0].includes(filter==="Pro"?"Pro":"iPhone "+filter));
+document.getElementById("products").innerHTML=items.map(x=>{
+const id=data.indexOf(x),sizes=Object.keys(x[1]);
+return `<article class="card"><div class="card-art"><div class="mini-phone"></div></div>
+<h3>${x[0]}</h3><p>Choose your configuration.</p>
+<select id="storage${id}" onchange="updatePrice(${id})">${sizes.map(s=>`<option>${s}</option>`).join("")}</select>
+<div style="font-size:21px;font-weight:650;margin:14px" id="price${id}">${fmt(x[1][sizes[0]])}</div>
+<select id="color${id}"><option value="Not specified">Color preference</option><option>Black</option><option>White</option><option>Silver</option><option>Gold</option><option>Blue</option><option>Other</option></select>
+<button onclick="add(${id})">Add to Bag</button></article>`;
+}).join("");
 }
 function setFilter(f){filter=f;render()}
 function updatePrice(id){
- let s=document.getElementById("storage"+id).value;
- document.getElementById("price"+id).textContent=fmt(data[id][1][s]);
+const s=document.getElementById("storage"+id).value;
+document.getElementById("price"+id).textContent=fmt(data[id][1][s]);
 }
 function add(id){
- let s=document.getElementById("storage"+id).value;
- let c=document.getElementById("color"+id).value;
- bag.push({model:data[id][0],storage:s,color:c,price:data[id][1][s]});
- renderBag();
- document.getElementById("basket").classList.add("open");
+const s=document.getElementById("storage"+id).value;
+const c=document.getElementById("color"+id).value;
+bag.push({model:data[id][0],storage:s,color:c,price:data[id][1][s]});
+renderBag();document.getElementById("basket").classList.add("open");
 }
 function renderBag(){
- document.getElementById("count").textContent=bag.length;
- document.getElementById("basketItems").innerHTML=bag.length?bag.map((x,i)=>`<div class="basket-item"><span>${x.model}<br>${x.storage} · ${x.color}</span><span>${fmt(x.price)}<br><button onclick="removeItem(${i})">Remove</button></span></div>`).join(""):"Your bag is empty.";
- document.getElementById("total").textContent=fmt(bag.reduce((s,x)=>s+x.price,0));
+document.getElementById("count").textContent=bag.length;
+document.getElementById("basketItems").innerHTML=bag.length?bag.map((x,i)=>`<div class="basket-item"><span>${x.model}<br>${x.storage} · ${x.color}</span><span>${fmt(x.price)}<br><button onclick="removeItem(${i})">Remove</button></span></div>`).join(""):"Your bag is empty.";
+document.getElementById("total").textContent=fmt(bag.reduce((s,x)=>s+x.price,0));
 }
 function removeItem(i){bag.splice(i,1);renderBag()}
 function toggleBasket(){document.getElementById("basket").classList.toggle("open")}
-function sendEnquiry(){
- if(!bag.length){alert("Your bag is empty.");return}
- let lines=bag.map(x=>`${x.model} ${x.storage} | ${x.color} | ${fmt(x.price)}`).join("\n");
- let total=bag.reduce((s,x)=>s+x.price,0);
- let body=encodeURIComponent("Hello SYNQ SUPPLY,\n\nI'd like to enquire about:\n"+lines+"\n\nDisplayed total: "+fmt(total)+"\n\nPlease confirm availability and final order details.");
- location.href="mailto:rllydae@gmail.com?subject="+encodeURIComponent("SYNQ SUPPLY Order Enquiry")+"&body="+body;
+function paymentMessage(message){document.getElementById("paymentMessage").textContent=message}
+async function startCheckout(){
+if(!bag.length){paymentMessage("Your bag is empty.");return}
+if(checkoutBusy)return;
+checkoutBusy=true;
+const button=document.getElementById("checkoutButton");
+button.disabled=true;button.textContent="Preparing secure checkout...";
+paymentMessage("Connecting to secure payment...");
+try{
+const response=await fetch(API_URL+"/api/create-checkout",{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({items:bag.map(x=>({model:x.model,storage:x.storage,quantity:1}))})
+});
+const result=await response.json();
+if(!response.ok||!result.checkoutToken)throw new Error(result.error||"Could not start checkout.");
+if(typeof appendHelcimPayIframe!=="function")throw new Error("Secure checkout could not load. Please try again.");
+paymentMessage("Secure checkout is opening...");
+appendHelcimPayIframe(result.checkoutToken);
+}catch(error){paymentMessage(error.message||"Checkout could not be started. Please try again.");}
+finally{checkoutBusy=false;button.disabled=false;button.textContent="Continue to secure checkout"}
 }
-renderFeatured();
-render();
-renderBag();
-
-/* SUBTLE CONTINUOUS LIGHTNING */
+window.addEventListener("message",async function(event){
+if(event.origin!=="https://secure.helcim.app")return;
+let message=event.data;
+if(typeof message==="string"){try{message=JSON.parse(message)}catch{return}}
+if(!message||!message.eventName||!message.eventName.startsWith("helcim-pay-js-"))return;
+const token=message.eventName.replace("helcim-pay-js-","");
+let detail=message.eventMessage;
+if(typeof detail==="string"){try{detail=JSON.parse(detail)}catch{return}}
+if(!detail)return;
+if(detail.eventStatus==="ABORTED"||detail.eventStatus==="HIDE"){
+paymentMessage("Checkout was closed. Your bag is still saved.");return;
+}
+if(detail.eventStatus!=="SUCCESS")return;
+paymentMessage("Payment submitted. Verifying transaction...");
+try{
+const verify=await fetch(API_URL+"/api/validate-payment",{
+method:"POST",headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+checkoutToken:token,
+rawDataResponse:detail.data,
+hash:detail.hash
+})
+});
+const result=await verify.json();
+if(!verify.ok||!result.verified)throw new Error(result.error||"Payment verification failed.");
+bag=[];renderBag();
+paymentMessage("Payment verified. Your transaction reference is "+result.transactionId+". Thank you for ordering with SYNQ SUPPLY!");
+}catch(error){paymentMessage(error.message||"We could not verify the payment. Please contact SYNQ SUPPLY before trying again.");}
+});
+renderFeatured();render();renderBag();
+/* LIGHTNING EFFECT */
 (function(){
- const canvas=document.getElementById("lightning"),ctx=canvas.getContext("2d");
- let bolts=[],nextStrike=0,last=0,flash=0;
- function resize(){
-  const d=Math.min(devicePixelRatio||1,2);
-  canvas.width=innerWidth*d;canvas.height=innerHeight*d;
-  canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";
-  ctx.setTransform(d,0,0,d,0,0);
- }
- addEventListener("resize",resize);resize();
- function bolt(x,y,ex,ey,depth=0){
-  let pts=[{x,y}],steps=16,cx=x,cy=y;
-  for(let i=1;i<=steps;i++){
-   cy=y+(ey-y)*i/steps;
-   cx=x+(ex-x)*i/steps+(Math.random()-.5)*38;
-   pts.push({x:cx,y:cy});
-  }
-  bolts.push({pts,life:1,width:depth?1:1.8});
-  if(depth<2)for(let i=3;i<pts.length-2;i++)if(Math.random()<.09){
-   bolt(pts[i].x,pts[i].y,pts[i].x+(Math.random()-.5)*130,pts[i].y+80+Math.random()*90,depth+1);
-  }
- }
- function strike(){
-  let x=Math.random()*innerWidth;
-  bolt(x,-5,x+(Math.random()-.5)*innerWidth*.3,innerHeight*(.35+Math.random()*.45));
-  flash=.035;
- }
- function draw(t){
-  let dt=Math.min((t-last)/1000,.05);last=t;
-  ctx.clearRect(0,0,innerWidth,innerHeight);
-  if(t>nextStrike){strike();nextStrike=t+1000+Math.random()*1900}
-  if(flash>0){ctx.fillStyle="rgba(130,185,255,"+flash+")";ctx.fillRect(0,0,innerWidth,innerHeight);flash=Math.max(0,flash-dt*.12)}
-  bolts.forEach(b=>{
-   ctx.save();ctx.globalAlpha=b.life;ctx.lineCap="round";ctx.lineJoin="round";
-   ctx.shadowBlur=18;ctx.shadowColor="#398cff";ctx.strokeStyle="#5aaaff";ctx.lineWidth=b.width*3;
-   ctx.beginPath();b.pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
-   ctx.shadowBlur=7;ctx.strokeStyle="#e1f2ff";ctx.lineWidth=b.width*.65;ctx.stroke();ctx.restore();
-   b.life-=dt*1.7;
-  });
-  bolts=bolts.filter(b=>b.life>0);
-  requestAnimationFrame(draw);
- }
- requestAnimationFrame(draw);
+const canvas=document.getElementById("lightning"),ctx=canvas.getContext("2d");
+let bolts=[],nextStrike=0,last=0,flash=0;
+function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(d,0,0,d,0,0)}
+addEventListener("resize",resize);resize();
+function bolt(x,y,ex,ey,depth=0){
+let pts=[{x,y}],steps=16,cx=x,cy=y;
+for(let i=1;i<=steps;i++){cy=y+(ey-y)*i/steps;cx=x+(ex-x)*i/steps+(Math.random()-.5)*38;pts.push({x:cx,y:cy})}
+bolts.push({pts,life:1,width:depth?1:1.8});
+if(depth<2)for(let i=3;i<pts.length-2;i++)if(Math.random()<.09)bolt(pts[i].x,pts[i].y,pts[i].x+(Math.random()-.5)*130,pts[i].y+80+Math.random()*90,depth+1);
+}
+function strike(){let x=Math.random()*innerWidth;bolt(x,-5,x+(Math.random()-.5)*innerWidth*.3,innerHeight*(.35+Math.random()*.45));flash=.035}
+function draw(t){
+let dt=Math.min((t-last)/1000,.05);last=t;ctx.clearRect(0,0,innerWidth,innerHeight);
+if(t>nextStrike){strike();nextStrike=t+1200+Math.random()*1900}
+if(flash>0){ctx.fillStyle="rgba(130,185,255,"+flash+")";ctx.fillRect(0,0,innerWidth,innerHeight);flash=Math.max(0,flash-dt*.12)}
+bolts.forEach(b=>{ctx.save();ctx.globalAlpha=b.life;ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowBlur=18;ctx.shadowColor="#398cff";ctx.strokeStyle="#5aaaff";ctx.lineWidth=b.width*3;ctx.beginPath();b.pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.shadowBlur=7;ctx.strokeStyle="#e1f2ff";ctx.lineWidth=b.width*.65;ctx.stroke();ctx.restore();b.life-=dt*1.7});
+bolts=bolts.filter(b=>b.life>0);requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
 })();
 </script>
 </body>
